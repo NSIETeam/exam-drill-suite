@@ -16,11 +16,22 @@ function loadPrefs() {
   }
 }
 
-export async function renderPapers(view) {
+export async function renderPapers(view, _params, query) {
   const prefs = loadPrefs()
-  const prefsStage = STAGES.includes(prefs.stage) ? prefs.stage : '初中'
+  // 首页的学段入口会带 ?stage=xxx 进来，优先于上次记住的筛选
+  const fromStage = query?.get('stage')
+  const fromGrade = query?.get('grade')
+  const prefsStage = STAGES.includes(fromStage)
+    ? fromStage
+    : STAGES.includes(prefs.stage)
+      ? prefs.stage
+      : '初中'
   // 年级口径会调整，旧缓存里的年级如果已不存在就丢弃，否则会筛出空列表
-  const prefsGrade = (GRADES[prefsStage] || []).includes(prefs.grade) ? prefs.grade : ''
+  const prefsGrade = (GRADES[prefsStage] || []).includes(fromGrade)
+    ? fromGrade
+    : (GRADES[prefsStage] || []).includes(prefs.grade)
+      ? prefs.grade
+      : ''
   const ui = {
     stage: prefsStage,
     grade: prefsGrade,

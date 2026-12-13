@@ -41,8 +41,8 @@ export async function renderHome(view) {
     ${demoBanner(state.user)}
     <section class="hero">
       <div>
-        <h1>济南小升初密考 · 四大名校真题刷题班</h1>
-        <p>针对稼轩学校、海川中学、济南外国语、振声中学的密考真题与模拟卷。线上刷题自动批改，错题自动收进错题本并按考点归类。</p>
+        <h1>济南小升初密考 · 四大名校刷题班</h1>
+        <p>稼轩、海川、济南外国语、振声四所名校的密考真题与模拟卷。线上刷题自动批改，错题按考点归类。</p>
       </div>
       <div class="hero-actions">
         <button type="button" class="btn btn-dark btn-lg" id="go-papers">进入真题库</button>
@@ -50,25 +50,26 @@ export async function renderHome(view) {
       </div>
     </section>
 
-    <h2 class="section-title">四大目标名校 <small>点进去只看这所学校的卷子</small></h2>
-    <div class="school-grid">
-      ${SCHOOLS.map((s) => {
-        const n = counts[s] || 0
-        return `
-        <button type="button" class="card school-card" data-school="${esc(s)}">
-          <div class="school-name">${esc(s)}</div>
-          <div class="school-brief">${esc(SCHOOL_BRIEF[s] || '')}</div>
-          <div class="school-count"><b>${n}</b> 套真题</div>
-        </button>`
-      }).join('')}
-    </div>
-
     <section class="stat-grid">
       <div class="card stat"><span>真题总量</span><strong>${total} <small style="font-size:13px;font-weight:500;color:var(--muted)">套</small></strong></div>
       ${mine ? `
         <div class="card stat"><span>待攻克错题</span><strong>${mine.wrong}</strong></div>
-        <div class="card stat"><span>刷题正确率</span><strong>${mine.accuracy === null ? '—' : `${mine.accuracy}%`}</strong></div>` : ''}
+        <div class="card stat"><span>刷题正确率</span><strong>${mine.accuracy === null ? '—' : `${mine.accuracy}%`}</strong></div>
+        <div class="card stat"><span>练习次数</span><strong>${mine.sessions}</strong></div>` : ''}
     </section>
+
+    <h2 class="section-title">四大目标名校 <small>点进去只看这所学校的卷子</small></h2>
+    <div class="entry-grid">
+      ${SCHOOLS.map((s) => {
+        const n = counts[s] || 0
+        return `
+        <button type="button" class="entry-card" data-school="${esc(s)}">
+          <div class="entry-name">${esc(s)}</div>
+          <div class="entry-brief">${esc(SCHOOL_BRIEF[s] || '')}</div>
+          <div class="entry-count"><b>${n}</b>套真题</div>
+        </button>`
+      }).join('')}
+    </div>
 
     <h2 class="section-title">最近上传 <small>共 ${recent.total} 套</small></h2>
     <div class="card" id="recent">
@@ -114,7 +115,7 @@ export async function renderHome(view) {
   view.querySelector('#go-wrong').addEventListener('click', () => go('/wrongbook'))
   view.querySelector('#go-records')?.addEventListener('click', () => go('/records'))
 
-  view.querySelectorAll('.school-card').forEach((card) =>
+  view.querySelectorAll('[data-school]').forEach((card) =>
     card.addEventListener('click', () => go(`/papers?school=${encodeURIComponent(card.dataset.school)}`)),
   )
 

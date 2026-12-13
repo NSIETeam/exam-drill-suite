@@ -39,8 +39,16 @@ let pendingRedirect = null
 
 function currentPath() {
   const hash = location.hash || '#/'
-  const raw = hash.replace(/^#/, '') || '/'
+  const raw = (hash.replace(/^#/, '') || '/').split('?')[0]
   return raw.startsWith('/') ? raw : `/${raw}`
+}
+
+// 解析 hash 里的查询参数，例如 #/papers?stage=初中
+function currentQuery() {
+  const hash = location.hash || ''
+  const idx = hash.indexOf('?')
+  if (idx === -1) return new URLSearchParams()
+  return new URLSearchParams(hash.slice(idx + 1))
 }
 
 export function go(path) {
@@ -142,7 +150,7 @@ async function route() {
   view.innerHTML = `<div class="skeleton sk-row"></div><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div>`
 
   try {
-    await match.render(view, params)
+    await match.render(view, params, currentQuery())
   } catch (error) {
     console.error('[route]', error)
     view.innerHTML = `<div class="empty"><strong>加载失败</strong>${esc(error?.message || '请稍后重试')}</div>`

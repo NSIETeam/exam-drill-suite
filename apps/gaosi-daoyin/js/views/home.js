@@ -14,9 +14,10 @@ export async function renderHome(view) {
     const row = totals[g] || { total: 0, lessons: 0 }
     const lessons = lessonsOf(g).filter((l) => !l.special).length
     return `
-      <button type="button" class="grade-tab" data-grade="${esc(g)}">
-        <div class="g-name">${esc(g)} · ${lessons} 讲</div>
-        <div class="g-count">${row.total}<small>题已录入</small></div>
+      <button type="button" class="entry-card" data-grade="${esc(g)}">
+        <div class="entry-name">${esc(g)}</div>
+        <div class="entry-brief">${lessons} 讲 · 兴趣 / 拓展 / 超越三篇</div>
+        <div class="entry-count"><b>${row.total}</b>题已录入</div>
       </button>`
   }).join('')
 
@@ -24,7 +25,7 @@ export async function renderHome(view) {
     <section class="hero">
       <div>
         <h1>高思竞赛数学导引 · 三到六年级</h1>
-        <p>每讲分兴趣篇、拓展篇、超越篇，由浅入深。线上刷题自动收错题，排行榜记录每个人的积分和进步。</p>
+        <p>每讲分兴趣篇、拓展篇、超越篇，由浅入深。线上刷题自动收错题，排行榜记录积分和进步。</p>
       </div>
       <div class="hero-actions">
         <button type="button" class="btn btn-dark btn-lg" id="go-catalog">进入讲次目录</button>
@@ -41,8 +42,8 @@ export async function renderHome(view) {
     </div>
 
 
-    <h2 class="section-title">选择年级</h2>
-    <div class="grade-tabs">${gradeCards}</div>
+    <h2 class="section-title">选择年级 <small>每册 24 讲，按讲刷题</small></h2>
+    <div class="entry-grid">${gradeCards}</div>
 
     ${
       stats?.last

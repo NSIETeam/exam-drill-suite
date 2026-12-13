@@ -1,27 +1,5 @@
-/* 小升初密考新增样式（四大名校入口等），叠加在 shared/css/base.css 之上 */
-/* ---------- 四大名校入口 ---------- */
-.school-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.school-card {
-  text-align: left;
-  padding: 16px;
-  border: 1px solid var(--line);
-  cursor: pointer;
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-}
-.school-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-  border-color: var(--amber-deep);
-}
-.school-name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-.school-brief { font-size: 12.5px; color: var(--muted); line-height: 1.6; min-height: 40px; }
-.school-count { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
-.school-count b { font-size: 20px; color: var(--amber-deep); margin-right: 2px; }
+/* 小升初密考在共享样式上的补充。
+   首页的四大名校入口已改用共享的 .entry-grid / .entry-card，不再需要单独一套卡片样式。 */
 
 /* ---------- 班级 ---------- */
 .class-top {
@@ -32,9 +10,5 @@
 }
 
 @media (max-width: 900px) {
-  .school-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .class-top { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 520px) {
-  .school-grid { grid-template-columns: minmax(0, 1fr); }
 }
