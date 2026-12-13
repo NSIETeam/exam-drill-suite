@@ -55,9 +55,29 @@ node scripts/build.mjs            # 全部 app → dist/<app>/
 node scripts/build.mjs jinan-exam # 只构建一个
 node scripts/verify.mjs           # 断链检查（源码 + dist）
 python3 scripts/smoke.py --routes "#/,#/papers,#/wrongbook" dist/jinan-exam
+python3 scripts/shots.py /tmp/shots dist/jinan-exam --routes "#/,#/papers" --sizes desktop,mobile
 ```
 
 `dist/<app>/` 是自包含目录：共享层被拷进该目录，源码里的 `../../shared/` 会按文件深度改写成正确的相对路径。发布时把 `dist/<app>` 当作站点根目录即可（微信登录只认发布域名，分享链接是根路径，所以不能直接发布仓库根目录）。
+
+## 发布：必须覆盖原应用，不能新建
+
+云服务对 Origin 做**精确匹配校验**。实测把请求的 Origin 换成任意新域名，`paper_grade_counts` / `papers` 直接返回
+`403 access_denied: the request origin is not allowed for this client`——题库、练习记录、排行榜、登录全部不可用。
+
+所以：
+
+- **不能**从一个新的目录发布（会新建应用、拿到新域名，新站是废的）。
+- 必须从**原来发布这三个站的那个工程目录**覆盖发布，域名和 sharecode 才会保留。
+- 覆盖后 `apps/*/js/config.js` 里的 `PUBLISHED_URL` 不用改（域名没变）；只有拿到新 sharecode 时才需要同步。
+
+## 布局
+
+- 顶部横向导航（纯 CSS 实现，`index.html` 的 DOM 与 `app.js` 的路由逻辑都没动），内容区居中限宽 1200px。
+- 移动端（≤760px）：品牌 + 用户一行，导航横向滑动一行；筛选、列表、按钮全部单列铺满。
+- 视觉统一：颜色全部走 `:root` 变量（`--brand*` / `--chip-bg` / `--row-hover` / `--notice-bg` 等），业务样式里不要写死色值。
+- 首页统一结构：紧凑引导条 → 我的数据 → 入口区（`.entry-grid` / `.entry-card`）→ 列表。
+
 
 ## 还没共享的部分
 
