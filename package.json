@@ -1,0 +1,12 @@
+{
+  "name": "exam-drill-suite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "三套刷题站（济题 / 小升初密考 / 高思导引）共用一个共享基座的 monorepo",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "smoke": "python3 scripts/smoke.py --routes \"#/,#/papers,#/wrongbook,#/records,#/rank\" dist/jinan-exam dist/jinan-mikao"
+  }
+}

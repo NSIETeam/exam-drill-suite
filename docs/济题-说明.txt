@@ -1,0 +1,33 @@
+原始交付包说明（2026-12-09 打包）。注意：目录结构已重构，vendor 与公共模块上提到 shared/，发布请用 node scripts/build.mjs 生成的 dist/jinan-exam。
+
+济题 · 济南期末真题刷题站（前端源码）
+打包时间：2026-12-09
+
+一、这里有什么
+纯静态前端，没有构建步骤，双击 index.html 打不开（用了 ES Module，必须走 http 服务）。
+  index.html      入口
+  css/app.css     全部样式（含打印样式、看图弹层、排行榜）
+  js/             业务代码
+    app.js          路由与框架渲染
+    cloud.js        云服务客户端初始化
+    auth.js         登录（微信扫码）
+    api.js          数据读写
+    parse.js        PDF 取文字 + 整页转图 + AI 拆题
+    demoStore.js    试玩模式的本机存储
+    imageViewer.js  看原卷某一页
+    views/          各页面
+  vendor/         pdf.js、云 SDK、二维码库（本地副本，不依赖 CDN）
+
+二、本地预览
+  cd 本目录
+  python3 -m http.server 8000
+  浏览器打开 http://localhost:8000
+注意：本地地址只能看界面、刷题、看错题本；微信登录必须用发布地址，
+否则会提示「当前地址暂不支持此登录方式」。
+
+三、线上地址
+https://jinan-exam-drill.app.workbuddy.host/?sharecode=TFPBWC444H
+
+四、后端在哪
+数据库、文件存储、AI 拆题都在云端，不在这个包里。
+代码通过 js/cloud.js 里的应用配置连接，换成别的应用需改这一处。

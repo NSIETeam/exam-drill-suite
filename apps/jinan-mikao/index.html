@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>济题 · 小升初密考刷题班</title>
+  <meta name="description" content="济南小升初密考真题刷题班：稼轩学校、海川中学、济南外国语、振声中学四大名校密考真题，线上刷题自动批改，错题自动成册。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd65c'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23171a21' font-family='sans-serif'%3E密%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="./css/extra.css" />
+</head>
+<body>
+  <div id="boot" class="boot">
+    <div class="boot-card">
+      <div class="boot-logo">密考</div>
+      <p id="boot-text">正在加载题库…</p>
+    </div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">密</div>
+        <div class="brand-text">
+          <strong>小升初密考</strong>
+          <span>济南四大名校刷题班</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div class="sidebar-foot">
+        <div class="user-card" id="user-card"></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="menu-btn" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title" id="view-title">首页</div>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script src="../../shared/vendor/cloud-sdk.js"></script>
+  <script src="../../shared/vendor/pdf.min.js"></script>
+  <script src="../../shared/vendor/qrcode.js"></script>
+  <script>
+    // 启动兜底：模块脚本加载/执行失败时把错误显示出来，不要永远停在「正在加载」
+    (function () {
+      var shown = false
+      function fail(msg) {
+        if (shown) return
+        shown = true
+        var box = document.getElementById('boot')
+        var text = document.getElementById('boot-text')
+        if (!box || !text) return
+        box.hidden = false
+        box.innerHTML =
+          '<div class="boot-card"><div class="boot-logo">密考</div>' +
+          '<p style="color:#c0392b;margin:0 0 10px">页面加载失败</p>' +
+          '<p style="font-size:13px;color:#6b7280;line-height:1.7;margin:0 0 14px">' +
+          String(msg || '未知错误') +
+          '</p><button type="button" class="btn" onclick="location.reload()">重新加载</button></div>'
+      }
+      window.addEventListener('error', function (e) {
+        if (e && e.target && e.target.tagName === 'SCRIPT') {
+          fail('依赖脚本加载失败：' + (e.target.src || ''))
+        }
+      }, true)
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e && e.reason
+        fail((r && (r.message || r.error_description)) || '脚本执行出错')
+      })
+      setTimeout(function () {
+        var app = document.getElementById('app')
+        if (app && app.hidden) fail('加载超时，请检查网络后重新加载')
+      }, 12000)
+      window.__bootFail = fail
+    })()
+  </script>
+  <script type="module" src="./js/app.js"></script>
+
+</body>
+</html>

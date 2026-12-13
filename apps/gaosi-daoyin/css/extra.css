@@ -1,0 +1,173 @@
+/* 导引刷题班在基础样式上的补充 */
+
+.brand-text span { font-size: 11.5px; }
+
+/* ---------- 年级切换 ---------- */
+.grade-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.grade-pill {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
+  padding: 8px 16px; border-radius: 999px; font-size: 14.5px; cursor: pointer; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.grade-pill small { font-size: 12px; color: var(--muted); font-weight: 400; }
+.grade-pill.active { background: var(--dark); border-color: var(--dark); color: #fff; }
+.grade-pill.active small { color: rgba(255,255,255,.7); }
+
+/* ---------- 专题分组 + 讲次卡片 ---------- */
+.topic-block { margin-bottom: 18px; }
+.topic-head {
+  display: flex; align-items: center; gap: 8px; margin: 0 2px 8px;
+  font-size: 14px; font-weight: 700; color: var(--ink-2);
+}
+.topic-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber-deep); }
+.topic-head small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.lesson-card {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 12px;
+  padding: 12px 14px; cursor: pointer; text-align: left; transition: border-color .15s, box-shadow .15s, transform .08s;
+  display: flex; flex-direction: column; gap: 6px; min-height: 92px;
+}
+.lesson-card:hover { border-color: var(--amber-deep); box-shadow: var(--shadow-sm); }
+.lesson-card:active { transform: translateY(1px); }
+.lesson-card.empty-lesson { background: #fbfbfc; }
+.lesson-no { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.lesson-title { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.lesson-foot { margin-top: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.sec-chip {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 6px;
+  background: #f2f3f6; color: var(--muted); font-size: 11.5px;
+}
+.sec-chip.on { background: var(--amber-soft); color: #8a6200; }
+.sec-chip.done { background: var(--ok-soft); color: var(--ok); }
+
+/* ---------- 三篇切换 ---------- */
+.section-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.section-tab {
+  flex: 1; min-width: 150px; border: 1px solid var(--line); background: var(--panel);
+  border-radius: 12px; padding: 10px 14px; cursor: pointer; text-align: left;
+}
+.section-tab:hover { border-color: var(--line-strong); }
+.section-tab.active { background: var(--amber-soft); border-color: var(--amber); }
+.section-tab strong { display: block; font-size: 14.5px; }
+.section-tab span { font-size: 12px; color: var(--muted); }
+.section-tab .cnt { float: right; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+/* ---------- 题目列表（讲次详情） ---------- */
+.q-item-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.stars { color: var(--amber-deep); letter-spacing: 1px; font-size: 12.5px; }
+.q-tools { display: flex; gap: 6px; margin-left: auto; }
+.q-answer-toggle {
+  border: 0; background: none; color: var(--amber-deep); cursor: pointer;
+  font-size: 13px; padding: 0; text-decoration: underline;
+}
+
+/* ---------- 统计条 ---------- */
+.bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 6px; }
+.bar-row .name { flex: 0 0 96px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .track { flex: 1; height: 8px; border-radius: 999px; background: #eef0f4; overflow: hidden; }
+.bar-row .track i { display: block; height: 100%; border-radius: 999px; background: var(--amber-deep); }
+.bar-row .track i.bad { background: var(--bad); }
+.bar-row .track i.ok { background: var(--ok); }
+.bar-row .val { flex: 0 0 64px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- 身份切换 ---------- */
+.profile-list { display: grid; gap: 8px; }
+.profile-row {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel); cursor: pointer;
+}
+.profile-row.current { border-color: var(--amber); background: var(--amber-soft); }
+.profile-row .avatar { width: 36px; height: 36px; }
+.profile-row .meta { flex: 1; min-width: 0; }
+.profile-row .meta strong { display: block; font-size: 14.5px; }
+.profile-row .meta span { font-size: 12.5px; color: var(--muted); }
+
+/* ---------- 题库管理 ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.prompt-box {
+  width: 100%; min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px; line-height: 1.6; white-space: pre-wrap;
+}
+.hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.hint b { color: var(--ink-2); }
+.notice {
+  padding: 12px 14px; border-radius: 12px; background: #fffdf6;
+  border-left: 3px solid var(--amber-deep); font-size: 13px; color: var(--ink-2); line-height: 1.7;
+  margin-bottom: 14px;
+}
+.notice strong { color: var(--ink); }
+.review-item .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+.mini-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.mini-table th, .mini-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.mini-table th { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.mini-table tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+  .review-item .three { grid-template-columns: 1fr; }
+}
+
+/* 打印复做卷时，屏幕上展开的答案也不打印 */
+@media print {
+  body.print-blank .print-answer-block { display: none !important; }
+}
+
+/* ---------- 登录 / 首次资料设置 ---------- */
+.auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: var(--bg, #f6f6f4);
+}
+.auth[hidden] { display: none; }
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 24px 22px;
+  display: grid;
+  gap: 14px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+.auth-brand { display: flex; align-items: center; gap: 12px; }
+.auth-brand strong { display: block; font-size: 18px; }
+.auth-brand span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.auth-error {
+  border: 1px solid var(--bad, #c0392b);
+  background: #fdf3f2;
+  color: var(--bad, #c0392b);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.auth-error[hidden] { display: none; }
+.field-error { font-size: 12.5px; color: var(--bad, #c0392b); margin-top: 4px; }
+.field-error[hidden] { display: none; }
+.auth-divider {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--muted); font-size: 12.5px;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+.auth-hint { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+/* ---------- 排行榜 ---------- */
+.rank-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  font-size: 14px; font-weight: 700; color: var(--muted);
+  background: var(--bg-soft, #f3f4f6); font-variant-numeric: tabular-nums;
+}
+.rank-badge.gold { background: #f6c343; color: #5a3d00; }
+.rank-badge.silver { background: #d5dbe3; color: #39424e; }
+.rank-badge.bronze { background: #e0a877; color: #5a2f10; }
+.rank-row.is-top .rank-name { font-size: 15px; }
+.rank-list .empty { padding: 28px 18px; }
